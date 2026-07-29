@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>複習系統</title>
+    <!-- 引入 Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入自訂 CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 SheetJS 處理 Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="container py-5">
+    <h1 class="text-center mb-4">複習系統</h1>
+
+    <!-- 設定區塊 -->
+    <div id="setupSection" class="card p-4 mx-auto shadow-sm setup-card">
+        <h4 class="mb-4">1. 匯入題庫與設定</h4>
+        
+        <div class="mb-4">
+            <label class="form-label fw-bold">上傳 Excel 題庫 (.xlsx, .xls)</label>
+            <input type="file" id="excelFile" class="form-control" accept=".xlsx, .xls">
+            <small class="text-muted">支援包含「中文」、「英文」、「填空」工作表的格式</small>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">選擇語言</label>
+            <select id="langSelect" class="form-select">
+                <option value="MIX">中英文混合</option>
+                <option value="ZH">僅中文</option>
+                <option value="EN">僅英文</option>
+            </select>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="includeFillIn" checked>
+            <label class="form-check-label" for="includeFillIn">英文包含「填空題」</label>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold">本次複習題數</label>
+            <input type="number" id="questionCount" class="form-control" value="10" min="1" max="100">
+        </div>
+
+        <button id="startBtn" class="btn btn-primary w-100 py-2" disabled>等待匯入檔案...</button>
+        <p id="statusText" class="text-danger mt-3 text-center fw-bold">請先選擇 Excel 檔案</p>
+    </div>
+
+    <!-- 測驗區塊 -->
+    <div id="quizSection" class="mx-auto quiz-card-container" style="display: none;">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 id="progressText" class="mb-0 fw-bold text-primary">進度: 1 / 10</h5>
+            <button class="btn btn-outline-secondary btn-sm" onclick="location.reload()">重新設定</button>
+        </div>
+
+        <div class="card flash-card p-4 text-center bg-white" id="flashCard">
+            <span id="qTypeBadge" class="badge bg-info position-absolute top-0 start-0 m-3 fs-6">單選題</span>
+            
+            <h4 id="qText" class="mb-4 mt-4 question-text">題目載入中...</h4>
+            
+            <!-- 選擇題選項清單 -->
+            <ul id="qOptions" class="options-list mb-0"></ul>
+
+            <!-- 填空題專用的「顯示答案」按鈕 -->
+            <button id="revealBtn" class="btn btn-warning mt-3 w-50 mx-auto" style="display: none;">顯示答案與解析</button>
+
+            <!-- 答案與解析區塊 -->
+            <div id="qAnswer" class="answer-box mt-4"></div>
+            <div id="qTranslation" class="translation-box mt-3"></div>
+            <div id="qExplanation" class="explanation-box mt-3"></div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button id="nextBtn" class="btn btn-primary btn-lg px-5 py-2 shadow-sm" style="display:none;">下一題 ➔</button>
+        </div>
+    </div>
+</div>
+
+<!-- 引入自訂 JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
